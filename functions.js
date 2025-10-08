@@ -7,7 +7,9 @@ export function reverseString(s) {
 }
 
 export class Calculator {
-  add() {}
+  add(a, b) {
+    return a + b;
+  }
   subtract() {}
   multiply() {}
   divide() {}

@@ -55,3 +55,15 @@ describe("calculator", () => {
     expect(calculator.multiply).toBeDefined();
   });
 });
+
+describe("add functionality", () => {
+  test.each([
+    { input1: 2, input2: 2, expected: 4 },
+    { input1: -100, input2: 2, expected: -98 },
+    { input1: -10, input2: -20, expected: -30 },
+  ])("add $input1 + $input2 to equal $expected", ({input1, input2, expected}) => {
+    const calculator = new Calculator();
+    const result = calculator.add(input1, input2);
+    expect(result).toBe(expected);
+  });
+});
