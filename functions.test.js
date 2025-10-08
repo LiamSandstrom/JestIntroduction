@@ -1,6 +1,7 @@
 import { capitalize } from "./functions.js";
 import { reverseString } from "./functions.js";
 import { Calculator } from "./functions.js";
+import { caesarCipher } from "./functions.js";
 
 test("capitalize exists", () => {
   expect(capitalize).toBeDefined();
@@ -113,6 +114,26 @@ describe("multiply functionality", () => {
     ({ input1, input2, expected }) => {
       const calculator = new Calculator();
       const result = calculator.multiply(input1, input2);
+      expect(result).toBe(expected);
+    }
+  );
+});
+
+test("Caesar cipher exists", () => {
+  expect(caesarCipher).toBeDefined();
+});
+
+describe("Caesar cipher functionality", () => {
+  test.each([
+    { input: "abc", shiftFactor: 2, expected: "cde" },
+    { input: "aBc", shiftFactor: -100, expected: "eFg" },
+    { input: "LONDON", shiftFactor: 2, expected: "NQPFQP" },
+    { input: "154", shiftFactor: 10, expected: "154" },
+    { input: "1w.4,A}", shiftFactor: 15, expected: "1l.4,P}" },
+  ])(
+    "Caesar cipher $input with shiftFactor $shiftFactor to equal $expected",
+    ({ input, shiftFactor, expected }) => {
+      const result = caesarCipher(input, shiftFactor);
       expect(result).toBe(expected);
     }
   );
