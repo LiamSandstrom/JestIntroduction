@@ -101,3 +101,19 @@ describe("divide functionality", () => {
     }
   );
 });
+
+describe("multiply functionality", () => {
+  test.each([
+    { input1: 5, input2: 2, expected: 10 },
+    { input1: 2, input2: 2, expected: 4 },
+    { input1: -100, input2: 2, expected: -200 },
+    { input1: -10, input2: -2, expected: 20 },
+  ])(
+    "divide $input1 + $input2 to equal $expected",
+    ({ input1, input2, expected }) => {
+      const calculator = new Calculator();
+      const result = calculator.multiply(input1, input2);
+      expect(result).toBe(expected);
+    }
+  );
+});
