@@ -45,3 +45,28 @@ function calcNewCharCode(str, asciiOffset, shiftFactor) {
   charCode += asciiOffset;
   return charCode;
 }
+
+export function analyzeArray(arr) {
+  if (arr.length <= 0) {
+    return {
+      average: null,
+      length: 0,
+      max: null,
+      min: null,
+    };
+  }
+
+  const result = arr.reduce(
+    (acc, curr) => {
+      acc.average += curr;
+      if (curr < acc.min) acc.min = curr;
+      if (curr > acc.max) acc.max = curr;
+      return acc;
+    },
+    { average: 0, min: Infinity, max: -Infinity }
+  );
+
+  result.length = arr.length;
+  result.average = result.average / result.length;
+  return result;
+}

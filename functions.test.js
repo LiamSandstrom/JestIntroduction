@@ -2,6 +2,7 @@ import { capitalize } from "./functions.js";
 import { reverseString } from "./functions.js";
 import { Calculator } from "./functions.js";
 import { caesarCipher } from "./functions.js";
+import { analyzeArray } from "./functions.js";
 
 test("capitalize exists", () => {
   expect(capitalize).toBeDefined();
@@ -135,6 +136,33 @@ describe("Caesar cipher functionality", () => {
     ({ input, shiftFactor, expected }) => {
       const result = caesarCipher(input, shiftFactor);
       expect(result).toBe(expected);
+    }
+  );
+});
+
+test("analyzeArray exists", () => {
+  expect(analyzeArray).toBeDefined();
+});
+
+describe("analyzeArray functionality", () => {
+  test.each([
+    {
+      input: [1, 8, 3, 4, 2, 6],
+      expected: { average: 4, min: 1, max: 8, length: 6 },
+    },
+    {
+      input: [0, -5, 5, 100, -200],
+      expected: { average: -20, min: -200, max: 100, length: 5 },
+    },
+    {
+      input: [],
+      expected: { average: null, min: null, max: null, length: 0 },
+    },
+  ])(
+    "\nInput array => $input \nExpected => $expected",
+    ({ input, expected }) => {
+      const result = analyzeArray(input);
+      expect(result).toEqual(expected);
     }
   );
 });
