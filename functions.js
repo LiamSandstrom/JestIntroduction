@@ -14,5 +14,7 @@ export class Calculator {
     return a - b
   }
   multiply() {}
-  divide() {}
+  divide(a, b) {
+    return a / b
+  }
 }
