@@ -3,5 +3,12 @@ export function capitalize(s) {
 }
 
 export function reverseString(s) {
-    return [...s].reverse().join("");
+  return [...s].reverse().join("");
+}
+
+export class Calculator {
+  add() {}
+  subtract() {}
+  multiply() {}
+  divide() {}
 }

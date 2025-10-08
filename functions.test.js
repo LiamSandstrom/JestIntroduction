@@ -1,5 +1,6 @@
 import { capitalize } from "./functions.js";
 import { reverseString } from "./functions.js";
+import { Calculator } from "./functions.js";
 
 test("capitalize exists", () => {
   expect(capitalize).toBeDefined();
@@ -28,5 +29,29 @@ describe("reverseString function", () => {
   ])("reverse $input should be $expected", ({ input, expected }) => {
     const result = reverseString(input);
     expect(result).toBe(expected);
+  });
+});
+
+test("calculator exists", () => {
+  const calculator = new Calculator();
+  expect(calculator).toBeDefined();
+});
+
+describe("calculator", () => {
+  let calculator;
+  beforeEach(() => {
+    calculator = new Calculator();
+  });
+  test("add method exists", () => {
+    expect(calculator.add).toBeDefined();
+  });
+  test("subtract method exists", () => {
+    expect(calculator.subtract).toBeDefined();
+  });
+  test("divide method exists", () => {
+    expect(calculator.divide).toBeDefined();
+  });
+  test("multiply method exists", () => {
+    expect(calculator.multiply).toBeDefined();
   });
 });
