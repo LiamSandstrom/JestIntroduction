@@ -67,3 +67,15 @@ describe("add functionality", () => {
     expect(result).toBe(expected);
   });
 });
+
+describe("subtract functionality", () => {
+  test.each([
+    { input1: 2, input2: 2, expected: 0 },
+    { input1: -100, input2: 2, expected: -102 },
+    { input1: -10, input2: -20, expected: 10 },
+  ])("subtract $input1 + $input2 to equal $expected", ({input1, input2, expected}) => {
+    const calculator = new Calculator();
+    const result = calculator.subtract(input1, input2);
+    expect(result).toBe(expected);
+  });
+});

@@ -10,7 +10,9 @@ export class Calculator {
   add(a, b) {
     return a + b;
   }
-  subtract() {}
+  subtract(a, b) {
+    return a - b
+  }
   multiply() {}
   divide() {}
 }
